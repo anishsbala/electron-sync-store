@@ -40,13 +40,23 @@
     "skipped": 0
   },
   "localEvidence": "node_modules/.baseline",
-  "commits": [],
+  "commits": [
+    {
+      "sha": "fa716c40baef27496263bdb33b6f5f7ffd711bf1",
+      "location": "feature",
+      "category": "ESS-00 evidence"
+    }
+  ],
   "model": null,
   "traces": null,
   "benchmarks": null,
-  "resume": "Reconcile checks, isolate consumer, complete source inventory, ADR and independent review before implementation.",
+  "resume": "Complete source inventory and ADR, review independently. Reconcile refs and count all feature commits from git log.",
   "retries": [
-    "node scripts/verify-packages.mjs interrupted exit 1 at workspace reinstall prompt",
-    "pnpm test:e2e --output=node_modules/.baseline/pw then pnpm verify:packages with TEMP and TMP at node_modules/.baseline/fixture pending"
+    "consumer ignore_workspace env interrupted 1",
+    "nested temp workspace verify:packages 1 registry 404",
+    "standalone install succeeded but exec flag misplaced 1",
+    "pnpm verify:packages 0 consumer install only --ignore-workspace, verified.log",
+    "pnpm test:e2e --output=node_modules/.baseline/pw 1 counter afterEach timeout 4/5",
+    "pnpm test:e2e --output=node_modules/.baseline/recheck 0 5/5 8.9s"
   ]
 }
