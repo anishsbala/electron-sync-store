@@ -1,0 +1,17 @@
+# ESS reliability program
+
+ESS-00 is open. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. Design review remains pending.
+
+## Pilot reconciliation
+
+At preflight, local master and the only remote head both matched c5c187c2c105e35367d1720419f1f5f9c8e6577d. Git showed one clean master worktree, no stash and no fix/ess-01-store-isolation branch. The earlier reported checkout was absent from the inspected locations. No overlapping writer was evident. This cannot rule out unpublished work on another machine. Recheck before implementing routing. [Issue 1](https://github.com/anishsbala/electron-sync-store/issues/1) was the only issue, open without comments. No open or closed PRs appeared. Keep that issue limited to v1 routing. The new feature worktree starts directly from master.
+
+Git records the base metadata commit at 2026-09-01T17:22:18-04:00. Local backup/pre-planned-dates points to 2696d3fa28af6a57bc328568152a7b97765b4e00 (renderer hydration smoke, authored 2026-08-31T16:47:41-04:00). Its tree differs across 74 files from the base. No import or historical changes are planned.
+
+## Baseline
+
+The pinned pnpm ran through a worktree-local Corepack installation and Windows shim. Vitest discovered 186 tests in 14 files. Electron smoke observed two renderers converging through revision 2. The demo smoke exited successfully. No sandbox override was added.
+
+The initial temporary directory under test-results caused consumer discovery of the six-project parent workspace and TS2307. A retry with npm_config_ignore_workspace still detected the parent and prompted to reinstall modules. The runner was stopped without accepting. Playwright cleanup also stalled in the shared output directory and was interrupted. Both are harness failures. Keep logs and caches outside Playwright output, with a nested temporary workspace for the consumer.
+
+Resume from ledger.json and reconcile Git refs, working tree, remote tracking and logs before continuing. Record the checkpoint commit from git log at the next ledger update to avoid self-reference.

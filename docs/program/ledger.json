@@ -1,0 +1,52 @@
+{
+  "gate": "ESS-00",
+  "state": "in progress",
+  "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
+  "testedHead": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
+  "branch": "feat/ess-reliability-program",
+  "worktree": "ess-program",
+  "writer": "orchestrator",
+  "review": {
+    "protocol": "preliminary design advice received",
+    "independentAcceptance": "pending"
+  },
+  "pilot": "https://github.com/anishsbala/electron-sync-store/issues/1",
+  "priorCI": "https://github.com/anishsbala/electron-sync-store/actions/runs/33560700818",
+  "programIssue": null,
+  "pr": null,
+  "ci": null,
+  "environment": {
+    "os": "Windows",
+    "node": "24.11.1",
+    "pnpm": "10.15.1",
+    "electron": "44.1.0",
+    "react": "19.2.8",
+    "playwright": "1.62.1"
+  },
+  "pnpmExit": {
+    "install --frozen-lockfile": 0,
+    "typecheck": 0,
+    "test": 0,
+    "build": 0,
+    "verify:packages": 1,
+    "smoke:electron": 0,
+    "smoke:demo": 0,
+    "test:e2e": 1
+  },
+  "vitest": {
+    "files": 14,
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localEvidence": "node_modules/.baseline",
+  "commits": [],
+  "model": null,
+  "traces": null,
+  "benchmarks": null,
+  "resume": "Reconcile checks, isolate consumer, complete source inventory, ADR and independent review before implementation.",
+  "retries": [
+    "node scripts/verify-packages.mjs interrupted exit 1 at workspace reinstall prompt",
+    "pnpm test:e2e --output=node_modules/.baseline/pw then pnpm verify:packages with TEMP and TMP at node_modules/.baseline/fixture pending"
+  ]
+}
