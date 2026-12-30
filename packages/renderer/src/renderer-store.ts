@@ -760,7 +760,12 @@ export async function createRendererStore<State extends object>(
       return;
     }
     try {
-      const commit = validateCommit(message);
+      // Broadcasts share a channel. Only a fully validated foreign event is harmless.
+      assertCommit<State>(message);
+      if (message.storeId !== options.id) {
+        return;
+      }
+      const commit = message;
       if (initializing || syncState.status === "resyncing") {
         bufferCommit(commit);
       } else {

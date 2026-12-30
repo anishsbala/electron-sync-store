@@ -52,6 +52,31 @@ class FakeIpcRenderer implements PreloadIpcRendererLike {
 }
 
 describe("preload bridge", () => {
+  it("removes only the failed connection's listener from a shared bridge", async () => {
+    const ipc = new FakeIpcRenderer();
+    const bridge = createPreloadBridge(ipc);
+    const request = { protocolVersion: PROTOCOL_VERSION, storeId: "app", clientId: "one" };
+    const active = createPreloadRendererTransport({
+      ...bridge,
+      connect: async () => ({ ...request, serverEpoch: "epoch", revision: 0, state: {} }),
+    });
+    const failed = createPreloadRendererTransport({
+      ...bridge,
+      connect: async () => { throw new Error("denied"); },
+    });
+    const listening = vi.fn();
+    const removed = vi.fn();
+    await active.connect(request, listening);
+    await expect(failed.connect({ ...request, storeId: "other" }, removed)).rejects.toThrow("denied");
+    failed.disconnect();
+    ipc.emit(COMMIT_CHANNEL, { storeId: "app" });
+    expect(listening).toHaveBeenCalledOnce();
+    expect(removed).not.toHaveBeenCalled();
+    expect(ipc.listeners.get(COMMIT_CHANNEL)?.size).toBe(1);
+    active.disconnect();
+    expect(ipc.listeners.get(COMMIT_CHANNEL)?.size).toBe(0);
+  });
+
   it("uses only the fixed protocol channels", async () => {
     const ipcRenderer = new FakeIpcRenderer();
     const bridge = createPreloadBridge(ipcRenderer);

@@ -193,3 +193,9 @@ methods. Electron event objects never cross the context bridge.
 Applications remain responsible for secure BrowserWindow settings, trusted
 preload delivery, navigation policy, and any origin/store authorization policy
 beyond the adapter's default main-frame and client-binding checks.
+
+### Multiple stores in one renderer (protocol v1)
+
+Use a separate renderer store and transport for each store ID. All subscriptions share the fixed commit channel. Each store validates the complete broadcast before discarding valid events addressed to another store, including during initialization and recovery. Invalid packets retain the existing initialization failure or recovery behavior. A response belongs to the invocation that requested it. A foreign mutation reply is uncertain and triggers reconciliation while the request is pending.
+
+Only one client binding per WebContents and store ID is supported. A repeated v1 registration updates that slot and does not multiply deliveries. A different client ID replaces the previous binding. Avoid concurrent instances for the same ID in one renderer. Local disconnect only removes that subscription. The main registration remains until lifecycle cleanup or replacement. The reviewed v2 design changes these rules.
