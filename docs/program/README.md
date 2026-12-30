@@ -1,6 +1,6 @@
 # ESS reliability program
 
-ESS-00 is accepted. ESS-01V is next. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. See [the reviewed design](protocol-v2.md) and [v1 evidence map](baseline.md).
+ESS-00 and ESS-01V are accepted. ESS-01 is next. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. See [the reviewed design](protocol-v2.md) and [v1 evidence map](baseline.md).
 
 ## Pilot reconciliation
 
@@ -25,3 +25,7 @@ Playwright ran five scenarios. Counter replication timed out in afterEach during
 [Program issue 2](https://github.com/anishsbala/electron-sync-store/issues/2) tracks the sequence above. The independent reviewer requested corrections for receipt and buffer ordering, unbounded self-triggering listeners, noncomposable envelope limits and nested reference identity. The second review accepted all four corrections and the baseline map at the contents of 76fe768. The reviewer inspected local evidence. The orchestrator separately reran Vitest with JSON output, confirming all 186 named cases. The earlier teardown timeout remains open for ESS-03V. No v2 behavior is implemented by this decision.
 
 The ledger lists prior commits through the recorded review point. For the live count including the checkpoint itself use git log master..HEAD and git rev-list --count master..HEAD. Reconcile those SHAs at the following checkpoint.
+
+## ESS-01V acceptance
+
+At 7ac4ff1 all seven local checks passed including 194 Vitest cases and five E2E cases. The preliminary demo capture error did not recur with the same settings. The hosted PR workflow passed. The duplicate push workflow was still installing Playwright dependencies at the last inspection. The independent model explored 566 and 1,033 distinct states at revision ceilings one and three respectively. See [bounds](../../tests/model/README.md) and [replay commands](../../tests/README.md). These are finite results. The 64 production schedules exercise v1 only. Review exposed lost evidence when an own broadcast crossed a gap before epoch replacement. A red regression reproduced that incorrect unknown classification. The corrected model preserves the proof and passed independent recheck. The production gap mutant failed on the same seed twice and the unmodified code passed.

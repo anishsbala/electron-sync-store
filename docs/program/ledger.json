@@ -1,20 +1,46 @@
 {
-  "gate": "ESS-01V",
-  "state": "verification design pending",
+  "gate": "ESS-01",
+  "state": "red regression reproduced",
   "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
-  "testedHead": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
+  "testedHead": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
   "branch": "feat/ess-reliability-program",
   "worktree": "ess-program",
   "writer": "orchestrator",
   "review": {
     "protocol": "preliminary design advice received",
-    "independentAcceptance": "ESS-00 approved by adr_review after two passes. Source and local evidence review only. No reviewer rerun or remote inspection."
+    "independentAcceptance": "ESS-00 approved by adr_review after two passes. Source and local evidence review only. No reviewer rerun or remote inspection.",
+    "ESS01V": "independent_model wrote the model. oracle_review found missing broadcast proof across gap and replacement. Red counterexample reproduced, corrected, independently rechecked and runner approved. Added separate minimized case after review."
   },
   "pilot": "https://github.com/anishsbala/electron-sync-store/issues/1",
   "priorCI": "https://github.com/anishsbala/electron-sync-store/actions/runs/33560700818",
   "programIssue": "https://github.com/anishsbala/electron-sync-store/issues/2",
-  "pr": null,
-  "ci": null,
+  "pr": "https://github.com/anishsbala/electron-sync-store/pull/3",
+  "ci": [
+    {
+      "conclusion": "success",
+      "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746775509"
+    },
+    {
+      "conclusion": "",
+      "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "status": "in_progress",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746767767"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708289016"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708241984"
+    }
+  ],
   "environment": {
     "os": "Windows",
     "node": "24.11.1",
@@ -55,12 +81,181 @@
       "sha": "76fe768e2aa2aeb54e7dec27e6ddd90c76b0dada",
       "category": "ESS-00 specification",
       "location": "feature"
+    },
+    {
+      "sha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "location": "feature",
+      "category": "ESS-00 acceptance"
+    },
+    {
+      "sha": "f10494d4241bb8f7451bffd3530ec5333e450b15",
+      "location": "feature",
+      "category": "ESS-01V independent model"
+    },
+    {
+      "sha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "location": "feature",
+      "category": "ESS-01V production traces"
     }
   ],
-  "model": null,
-  "traces": null,
+  "model": [
+    {
+      "status": "complete",
+      "bounds": {
+        "horizon": 1,
+        "depth": 5,
+        "states": 12000,
+        "events": 30000
+      },
+      "states": 566,
+      "events": 2798,
+      "decisions": {
+        "changed": 95,
+        "recover": 105,
+        "queued": 113,
+        "idle": 100,
+        "foreign": 105,
+        "destroyed": 156,
+        "error": 156,
+        "new epoch": 162,
+        "replay": 84,
+        "rejected": 205,
+        "ack": 73,
+        "remote": 117,
+        "frozen": 233,
+        "retry": 13,
+        "full": 43,
+        "terminal": 722,
+        "fenced": 124,
+        "proved": 18,
+        "duplicate": 70,
+        "obsolete": 24,
+        "gap": 55,
+        "lost grant": 16,
+        "sent": 5,
+        "installed": 4
+      }
+    },
+    {
+      "status": "complete",
+      "bounds": {
+        "horizon": 3,
+        "depth": 5,
+        "states": 12000,
+        "events": 30000
+      },
+      "states": 1033,
+      "events": 4674,
+      "decisions": {
+        "changed": 412,
+        "recover": 177,
+        "queued": 189,
+        "idle": 171,
+        "foreign": 177,
+        "destroyed": 248,
+        "error": 248,
+        "new epoch": 276,
+        "replay": 150,
+        "ack": 127,
+        "remote": 251,
+        "frozen": 418,
+        "retry": 19,
+        "full": 59,
+        "terminal": 1036,
+        "fenced": 152,
+        "gap": 312,
+        "proved": 30,
+        "duplicate": 116,
+        "obsolete": 32,
+        "lost grant": 17,
+        "rejected": 46,
+        "sent": 6,
+        "installed": 5
+      }
+    }
+  ],
+  "traces": {
+    "replay": "tests/README.md",
+    "cases": [
+      "1/6/local,other,admit,lost,snapshot,late",
+      "2/1/local,other,admit,echo,first,snapshot,reply",
+      "3/3/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "4/5/local,other,admit,lost,deny,deny,deny",
+      "5/7/local,other,admit,lost,deny,deny,deny",
+      "6/2/local,other,admit,destroy,reply,late",
+      "7/4/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "8/6/local,other,admit,first,reply,echo",
+      "9/1/local,other,admit,first,duplicate,reply,echo",
+      "10/3/local,other,admit,first,duplicate,echo,reply",
+      "11/5/local,other,admit,lost,snapshot,late",
+      "12/7/local,other,admit,lost,snapshot,late",
+      "13/2/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "14/4/local,other,admit,reply,snapshot,first,echo",
+      "15/6/local,other,admit,lost,deny,deny,deny",
+      "16/1/local,other,admit,lost,deny,deny,deny",
+      "17/3/local,other,admit,destroy,reply,late",
+      "18/5/local,other,admit,first,lost,echo,snapshot",
+      "19/7/local,other,admit,first,duplicate,reply,echo",
+      "20/2/local,other,admit,first,duplicate,reply,echo",
+      "21/4/local,other,admit,first,echo,reply",
+      "22/6/local,other,admit,lost,snapshot,late",
+      "23/1/local,other,admit,lost,snapshot,late",
+      "24/3/local,other,admit,echo,first,snapshot,reply",
+      "25/5/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "26/7/local,other,admit,lost,deny,deny,deny",
+      "27/2/local,other,admit,lost,deny,deny,deny",
+      "28/4/local,other,admit,destroy,reply,late",
+      "29/6/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "30/1/local,other,admit,first,lost,echo,snapshot",
+      "31/3/local,other,admit,first,reply,echo",
+      "32/5/local,other,admit,first,duplicate,echo,reply",
+      "33/7/local,other,admit,lost,snapshot,late",
+      "34/2/local,other,admit,lost,snapshot,late",
+      "35/4/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "36/6/local,other,admit,reply,snapshot,first,echo",
+      "37/1/local,other,admit,lost,deny,deny,deny",
+      "38/3/local,other,admit,lost,deny,deny,deny",
+      "39/5/local,other,admit,destroy,reply,late",
+      "40/7/local,other,admit,first,lost,echo,snapshot",
+      "41/2/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "42/4/local,other,admit,first,duplicate,reply,echo",
+      "43/6/local,other,admit,first,echo,reply",
+      "44/1/local,other,admit,lost,snapshot,late",
+      "45/3/local,other,admit,lost,snapshot,late",
+      "46/5/local,other,admit,echo,first,snapshot,reply",
+      "47/7/local,other,admit,reply,snapshot,first,echo",
+      "48/2/local,other,admit,lost,deny,deny,deny",
+      "49/4/local,other,admit,lost,deny,deny,deny",
+      "50/6/local,other,admit,destroy,reply,late",
+      "51/1/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "52/3/local,other,admit,first,lost,echo,snapshot",
+      "53/5/local,other,admit,first,reply,echo",
+      "54/7/local,other,admit,first,duplicate,echo,reply",
+      "55/2/local,other,admit,lost,snapshot,late",
+      "56/4/local,other,admit,lost,snapshot,late",
+      "57/6/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "58/1/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "59/3/local,other,admit,lost,deny,deny,deny",
+      "60/5/local,other,admit,lost,deny,deny,deny",
+      "61/7/local,other,admit,destroy,reply,late",
+      "62/2/local,other,admit,first,lost,echo,snapshot",
+      "63/4/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "64/6/local,other,admit,first,duplicate,reply,echo"
+    ],
+    "version": "v1-prefix-1",
+    "alias": "app/C1/M1",
+    "sha256": "8e527e113284b75e4c4beb3c2fa8d3e34fc37ac22f5158d82d7add027a95396a",
+    "events": 437.0,
+    "outcomes": {
+      "destroyed": 6,
+      "error": 12,
+      "synced": 46
+    },
+    "seeds": "1-64",
+    "negative": "in-memory gap guard disabled twice, both exit 1 at seed 2 event 3 echo. Four-event reduction exit 1. Restored full replay exit 0."
+  },
   "benchmarks": null,
-  "resume": "Recheck GitHub, CI and ledger. ESS-01V depends on accepted ESS-00. Start independent bounded oracle and deterministic transport before any production edit.",
+  "resume": "No separate pilot found on recheck. Four v1 unit failures and real Electron foreign resync +1 on each side. Preserve red logs, implement narrow fix and review.",
   "retries": [
     "consumer ignore_workspace env interrupted 1",
     "nested temp workspace verify:packages 1 registry 404",
@@ -70,7 +265,8 @@
     "pnpm test:e2e --output=node_modules/.baseline/recheck 0 5/5 8.9s"
   ],
   "accepted": [
-    "ESS-00"
+    "ESS-00",
+    "ESS-01V"
   ],
   "countAtReviewedDesign": {
     "programFeatureOnly": 3,
@@ -79,7 +275,8 @@
   },
   "outstanding": [
     "Investigate baseline Windows counter afterEach timeout during ESS-03V",
-    "Measure proposed resource caps before final adoption"
+    "Measure proposed resource caps before final adoption",
+    "Investigate transient Windows demo capture UnknownVizError in ESS-03V"
   ],
   "effectiveBaseline": {
     "quality": 0,
@@ -90,5 +287,25 @@
     "smokeDemo": 0,
     "playwrightPassed": 5,
     "caseNames": "node_modules/.baseline/discovery.json"
+  },
+  "verification01V": {
+    "defaultNew": 0,
+    "files": 16,
+    "featureCount": 6,
+    "results": [
+      "typecheck 0",
+      "test 0",
+      "build 0",
+      "verify:packages 0",
+      "smoke:electron 0",
+      "smoke:demo 0",
+      "test:e2e 0"
+    ],
+    "skipped": 0,
+    "preliminary": "193 passed before minimized test, smoke:demo exit 1 UnknownVizError, five E2E passed",
+    "logs": "node_modules/.baseline/01v-final-*",
+    "failed": 0,
+    "strictTsc": 0,
+    "passed": 194
   }
 }
