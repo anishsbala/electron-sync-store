@@ -1,15 +1,16 @@
 {
-  "gate": "ESS-01",
-  "state": "red regression reproduced",
+  "gate": "ESS-02",
+  "state": "lifecycle regressions pending",
   "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
-  "testedHead": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+  "testedHead": "a837aa48e6cb64694c621743107c7649e4dfb49a",
   "branch": "feat/ess-reliability-program",
   "worktree": "ess-program",
   "writer": "orchestrator",
   "review": {
     "protocol": "preliminary design advice received",
     "independentAcceptance": "ESS-00 approved by adr_review after two passes. Source and local evidence review only. No reviewer rerun or remote inspection.",
-    "ESS01V": "independent_model wrote the model. oracle_review found missing broadcast proof across gap and replacement. Red counterexample reproduced, corrected, independently rechecked and runner approved. Added separate minimized case after review."
+    "ESS01V": "independent_model wrote the model. oracle_review found missing broadcast proof across gap and replacement. Red counterexample reproduced, corrected, independently rechecked and runner approved. Added separate minimized case after review.",
+    "ESS01": "pilot_review independently inspected source, tests and red/green logs. Approved, no blockers. Orchestrator ran full checks."
   },
   "pilot": "https://github.com/anishsbala/electron-sync-store/issues/1",
   "priorCI": "https://github.com/anishsbala/electron-sync-store/actions/runs/33560700818",
@@ -18,24 +19,42 @@
   "ci": [
     {
       "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "a837aa48e6cb64694c621743107c7649e4dfb49a",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747763316"
+    },
+    {
+      "conclusion": "",
+      "event": "push",
+      "headSha": "a837aa48e6cb64694c621743107c7649e4dfb49a",
+      "status": "in_progress",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747751276"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
       "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
       "status": "completed",
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746775509"
     },
     {
       "conclusion": "",
+      "event": "push",
       "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
       "status": "in_progress",
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746767767"
     },
     {
       "conclusion": "success",
+      "event": "pull_request",
       "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
       "status": "completed",
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708289016"
     },
     {
       "conclusion": "success",
+      "event": "push",
       "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
       "status": "completed",
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708241984"
@@ -96,6 +115,16 @@
       "sha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
       "location": "feature",
       "category": "ESS-01V production traces"
+    },
+    {
+      "location": "feature",
+      "category": "ESS-01V evidence",
+      "sha": "b6cccba0f844a9e48c97bd83f587fbb8908a8da4"
+    },
+    {
+      "location": "feature",
+      "category": "ESS-01 v1 routing and regression",
+      "sha": "a837aa48e6cb64694c621743107c7649e4dfb49a"
     }
   ],
   "model": [
@@ -255,7 +284,7 @@
     "negative": "in-memory gap guard disabled twice, both exit 1 at seed 2 event 3 echo. Four-event reduction exit 1. Restored full replay exit 0."
   },
   "benchmarks": null,
-  "resume": "No separate pilot found on recheck. Four v1 unit failures and real Electron foreign resync +1 on each side. Preserve red logs, implement narrow fix and review.",
+  "resume": "Start with abort and late connect ownership regressions. Preserve a837aa4 as v1 evidence and keep #1 open. See ADR for v2 boundary.",
   "retries": [
     "consumer ignore_workspace env interrupted 1",
     "nested temp workspace verify:packages 1 registry 404",
@@ -266,7 +295,8 @@
   ],
   "accepted": [
     "ESS-00",
-    "ESS-01V"
+    "ESS-01V",
+    "ESS-01"
   ],
   "countAtReviewedDesign": {
     "programFeatureOnly": 3,
@@ -307,5 +337,102 @@
     "failed": 0,
     "strictTsc": 0,
     "passed": 194
+  },
+  "pilotEvidence": {
+    "after": {
+      "before": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "after": {
+        "deliveries": 3,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "secondBefore": {
+        "deliveries": 1,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "secondAfter": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "closed": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 1,
+        "sync": 3,
+        "detached": 1
+      },
+      "revision": 4
+    },
+    "redBase": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+    "e2ePassed": 5,
+    "files": 17,
+    "passed": 207,
+    "skipped": 0,
+    "featureCount": 8,
+    "redSmoke": "pnpm smoke:electron exit 1",
+    "defaultNew": 0,
+    "results": [
+      "typecheck 0",
+      "test 0",
+      "build 0",
+      "verify:packages 0",
+      "smoke:electron 0",
+      "smoke:demo 0",
+      "test:e2e 0"
+    ],
+    "redTests": "node node_modules/vitest/vitest.mjs run tests/store-routing.test.ts exit 1, 4 failed and 8 passed",
+    "before": {
+      "before": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "after": {
+        "deliveries": 3,
+        "resync": 1,
+        "state": 2,
+        "sync": 4,
+        "detached": 0
+      },
+      "secondBefore": {
+        "deliveries": 1,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "secondAfter": {
+        "deliveries": 2,
+        "resync": 1,
+        "state": 1,
+        "sync": 3,
+        "detached": 0
+      },
+      "closed": {
+        "deliveries": 2,
+        "resync": 1,
+        "state": 1,
+        "sync": 4,
+        "detached": 1
+      },
+      "revision": 4
+    },
+    "failed": 0
   }
 }

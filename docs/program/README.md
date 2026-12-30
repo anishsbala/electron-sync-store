@@ -1,6 +1,6 @@
 # ESS reliability program
 
-ESS-00 and ESS-01V are accepted. ESS-01 is next. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. See [the reviewed design](protocol-v2.md) and [v1 evidence map](baseline.md).
+ESS-00, ESS-01V and ESS-01 are accepted. ESS-02 is next. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. The v1 pilot is the last accepted implementation. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. See [the reviewed design](protocol-v2.md) and [v1 evidence map](baseline.md).
 
 ## Pilot reconciliation
 
@@ -29,3 +29,9 @@ The ledger lists prior commits through the recorded review point. For the live c
 ## ESS-01V acceptance
 
 At 7ac4ff1 all seven local checks passed including 194 Vitest cases and five E2E cases. The preliminary demo capture error did not recur with the same settings. The hosted PR workflow passed. The duplicate push workflow was still installing Playwright dependencies at the last inspection. The independent model explored 566 and 1,033 distinct states at revision ceilings one and three respectively. See [bounds](../../tests/model/README.md) and [replay commands](../../tests/README.md). These are finite results. The 64 production schedules exercise v1 only. Review exposed lost evidence when an own broadcast crossed a gap before epoch replacement. A red regression reproduced that incorrect unknown classification. The corrected model preserves the proof and passed independent recheck. The production gap mutant failed on the same seed twice and the unmodified code passed.
+
+## ESS-01 pilot acceptance
+
+No separate pilot surfaced at the pre-implementation recheck. The only remote branches were master and this program. Issue 1 remains open. At production base 7ac4ff1 the new routing suite failed four cases out of twelve. The Electron smoke observed one unnecessary resync and one extra sync notification in each direction. At a837aa4 both counters stayed unchanged despite one observed delivery per foreign commit. The survivor reached revision four after its peer disconnected. The existing fixture uses context isolation and disables Node integration but retains its pre-existing unsandboxed preload. Sandboxed coverage remains an ESS-03V obligation.
+
+The independent pilot review approved the source, tests and before/after evidence. All seven local checks passed on the committed contents, including 207 Vitest cases and five E2E cases. The hosted PR run also passed. The ledger records duplicate push workflows separately. No bridge or protocol version changed.
