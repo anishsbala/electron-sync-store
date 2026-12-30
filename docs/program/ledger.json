@@ -1,0 +1,459 @@
+{
+  "gate": "ESS-02",
+  "state": "initialization subpass reviewed, overall ESS-02 open",
+  "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
+  "testedHead": "a837aa48e6cb64694c621743107c7649e4dfb49a",
+  "branch": "feat/ess-reliability-program",
+  "worktree": "ess-program",
+  "writer": "orchestrator",
+  "review": {
+    "protocol": "preliminary design advice received",
+    "independentAcceptance": "ESS-00 approved by adr_review after two passes. Source and local evidence review only. No reviewer rerun or remote inspection.",
+    "ESS01V": "independent_model wrote the model. oracle_review found missing broadcast proof across gap and replacement. Red counterexample reproduced, corrected, independently rechecked and runner approved. Added separate minimized case after review.",
+    "ESS01": "pilot_review independently inspected source, tests and red/green logs. Approved, no blockers. Orchestrator ran full checks."
+  },
+  "pilot": "https://github.com/anishsbala/electron-sync-store/issues/1",
+  "priorCI": "https://github.com/anishsbala/electron-sync-store/actions/runs/33560700818",
+  "programIssue": "https://github.com/anishsbala/electron-sync-store/issues/2",
+  "pr": "https://github.com/anishsbala/electron-sync-store/pull/3",
+  "ci": [
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "a837aa48e6cb64694c621743107c7649e4dfb49a",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747763316"
+    },
+    {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "a837aa48e6cb64694c621743107c7649e4dfb49a",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747751276"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746775509"
+    },
+    {
+      "conclusion": "",
+      "event": "push",
+      "headSha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "status": "in_progress",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52746767767"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708289016"
+    },
+    {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "status": "completed",
+      "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52708241984"
+    }
+  ],
+  "environment": {
+    "os": "Windows",
+    "node": "24.11.1",
+    "pnpm": "10.15.1",
+    "electron": "44.1.0",
+    "react": "19.2.8",
+    "playwright": "1.62.1"
+  },
+  "pnpmExit": {
+    "install --frozen-lockfile": 0,
+    "typecheck": 0,
+    "test": 0,
+    "build": 0,
+    "verify:packages": 1,
+    "smoke:electron": 0,
+    "smoke:demo": 0,
+    "test:e2e": 1
+  },
+  "vitest": {
+    "files": 14,
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localEvidence": "node_modules/.baseline",
+  "commits": [
+    {
+      "sha": "fa716c40baef27496263bdb33b6f5f7ffd711bf1",
+      "location": "feature",
+      "category": "ESS-00 evidence"
+    },
+    {
+      "sha": "381ef0f9c589bdabefc5334726be32206f01d027",
+      "category": "ESS-00 verification",
+      "location": "feature"
+    },
+    {
+      "sha": "76fe768e2aa2aeb54e7dec27e6ddd90c76b0dada",
+      "category": "ESS-00 specification",
+      "location": "feature"
+    },
+    {
+      "sha": "6cb56cfc7ab6b74a6929916d8488749376e390f3",
+      "location": "feature",
+      "category": "ESS-00 acceptance"
+    },
+    {
+      "sha": "f10494d4241bb8f7451bffd3530ec5333e450b15",
+      "location": "feature",
+      "category": "ESS-01V independent model"
+    },
+    {
+      "sha": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+      "location": "feature",
+      "category": "ESS-01V production traces"
+    },
+    {
+      "location": "feature",
+      "category": "ESS-01V evidence",
+      "sha": "b6cccba0f844a9e48c97bd83f587fbb8908a8da4"
+    },
+    {
+      "location": "feature",
+      "category": "ESS-01 v1 routing and regression",
+      "sha": "a837aa48e6cb64694c621743107c7649e4dfb49a"
+    },
+    {
+      "category": "ESS-01 evidence",
+      "location": "feature",
+      "sha": "23d911bf979719aba08647b29ee8c6aacc7a27f1"
+    },
+    {
+      "category": "ESS-02 initialization lifetime",
+      "location": "feature",
+      "sha": "8c19c468a199553c452d7817100144c2820ee970"
+    }
+  ],
+  "model": [
+    {
+      "status": "complete",
+      "bounds": {
+        "horizon": 1,
+        "depth": 5,
+        "states": 12000,
+        "events": 30000
+      },
+      "states": 566,
+      "events": 2798,
+      "decisions": {
+        "changed": 95,
+        "recover": 105,
+        "queued": 113,
+        "idle": 100,
+        "foreign": 105,
+        "destroyed": 156,
+        "error": 156,
+        "new epoch": 162,
+        "replay": 84,
+        "rejected": 205,
+        "ack": 73,
+        "remote": 117,
+        "frozen": 233,
+        "retry": 13,
+        "full": 43,
+        "terminal": 722,
+        "fenced": 124,
+        "proved": 18,
+        "duplicate": 70,
+        "obsolete": 24,
+        "gap": 55,
+        "lost grant": 16,
+        "sent": 5,
+        "installed": 4
+      }
+    },
+    {
+      "status": "complete",
+      "bounds": {
+        "horizon": 3,
+        "depth": 5,
+        "states": 12000,
+        "events": 30000
+      },
+      "states": 1033,
+      "events": 4674,
+      "decisions": {
+        "changed": 412,
+        "recover": 177,
+        "queued": 189,
+        "idle": 171,
+        "foreign": 177,
+        "destroyed": 248,
+        "error": 248,
+        "new epoch": 276,
+        "replay": 150,
+        "ack": 127,
+        "remote": 251,
+        "frozen": 418,
+        "retry": 19,
+        "full": 59,
+        "terminal": 1036,
+        "fenced": 152,
+        "gap": 312,
+        "proved": 30,
+        "duplicate": 116,
+        "obsolete": 32,
+        "lost grant": 17,
+        "rejected": 46,
+        "sent": 6,
+        "installed": 5
+      }
+    }
+  ],
+  "traces": {
+    "replay": "tests/README.md",
+    "cases": [
+      "1/6/local,other,admit,lost,snapshot,late",
+      "2/1/local,other,admit,echo,first,snapshot,reply",
+      "3/3/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "4/5/local,other,admit,lost,deny,deny,deny",
+      "5/7/local,other,admit,lost,deny,deny,deny",
+      "6/2/local,other,admit,destroy,reply,late",
+      "7/4/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "8/6/local,other,admit,first,reply,echo",
+      "9/1/local,other,admit,first,duplicate,reply,echo",
+      "10/3/local,other,admit,first,duplicate,echo,reply",
+      "11/5/local,other,admit,lost,snapshot,late",
+      "12/7/local,other,admit,lost,snapshot,late",
+      "13/2/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "14/4/local,other,admit,reply,snapshot,first,echo",
+      "15/6/local,other,admit,lost,deny,deny,deny",
+      "16/1/local,other,admit,lost,deny,deny,deny",
+      "17/3/local,other,admit,destroy,reply,late",
+      "18/5/local,other,admit,first,lost,echo,snapshot",
+      "19/7/local,other,admit,first,duplicate,reply,echo",
+      "20/2/local,other,admit,first,duplicate,reply,echo",
+      "21/4/local,other,admit,first,echo,reply",
+      "22/6/local,other,admit,lost,snapshot,late",
+      "23/1/local,other,admit,lost,snapshot,late",
+      "24/3/local,other,admit,echo,first,snapshot,reply",
+      "25/5/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "26/7/local,other,admit,lost,deny,deny,deny",
+      "27/2/local,other,admit,lost,deny,deny,deny",
+      "28/4/local,other,admit,destroy,reply,late",
+      "29/6/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "30/1/local,other,admit,first,lost,echo,snapshot",
+      "31/3/local,other,admit,first,reply,echo",
+      "32/5/local,other,admit,first,duplicate,echo,reply",
+      "33/7/local,other,admit,lost,snapshot,late",
+      "34/2/local,other,admit,lost,snapshot,late",
+      "35/4/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "36/6/local,other,admit,reply,snapshot,first,echo",
+      "37/1/local,other,admit,lost,deny,deny,deny",
+      "38/3/local,other,admit,lost,deny,deny,deny",
+      "39/5/local,other,admit,destroy,reply,late",
+      "40/7/local,other,admit,first,lost,echo,snapshot",
+      "41/2/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "42/4/local,other,admit,first,duplicate,reply,echo",
+      "43/6/local,other,admit,first,echo,reply",
+      "44/1/local,other,admit,lost,snapshot,late",
+      "45/3/local,other,admit,lost,snapshot,late",
+      "46/5/local,other,admit,echo,first,snapshot,reply",
+      "47/7/local,other,admit,reply,snapshot,first,echo",
+      "48/2/local,other,admit,lost,deny,deny,deny",
+      "49/4/local,other,admit,lost,deny,deny,deny",
+      "50/6/local,other,admit,destroy,reply,late",
+      "51/1/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "52/3/local,other,admit,first,lost,echo,snapshot",
+      "53/5/local,other,admit,first,reply,echo",
+      "54/7/local,other,admit,first,duplicate,echo,reply",
+      "55/2/local,other,admit,lost,snapshot,late",
+      "56/4/local,other,admit,lost,snapshot,late",
+      "57/6/local,other,admit,echo,first,duplicate,snapshot,reply",
+      "58/1/local,other,admit,reply,snapshot,first,duplicate,echo",
+      "59/3/local,other,admit,lost,deny,deny,deny",
+      "60/5/local,other,admit,lost,deny,deny,deny",
+      "61/7/local,other,admit,destroy,reply,late",
+      "62/2/local,other,admit,first,lost,echo,snapshot",
+      "63/4/local,other,admit,first,duplicate,lost,echo,snapshot",
+      "64/6/local,other,admit,first,duplicate,reply,echo"
+    ],
+    "version": "v1-prefix-1",
+    "alias": "app/C1/M1",
+    "sha256": "8e527e113284b75e4c4beb3c2fa8d3e34fc37ac22f5158d82d7add027a95396a",
+    "events": 437.0,
+    "outcomes": {
+      "destroyed": 6,
+      "error": 12,
+      "synced": 46
+    },
+    "seeds": "1-64",
+    "negative": "in-memory gap guard disabled twice, both exit 1 at seed 2 event 3 echo. Four-event reduction exit 1. Restored full replay exit 0."
+  },
+  "benchmarks": null,
+  "resume": "Reconcile remote/CI and inspect 8c19c46. Continue ESS-02 with flush deadlines and caller capacity, mutation/resync attempt limits and backoff, generation ownership, terminal cleanup, v2 grant/disconnect and full review. Keep ESS-03 replay obligations open.",
+  "retries": [
+    "consumer ignore_workspace env interrupted 1",
+    "nested temp workspace verify:packages 1 registry 404",
+    "standalone install succeeded but exec flag misplaced 1",
+    "pnpm verify:packages 0 consumer install only --ignore-workspace, verified.log",
+    "pnpm test:e2e --output=node_modules/.baseline/pw 1 counter afterEach timeout 4/5",
+    "pnpm test:e2e --output=node_modules/.baseline/recheck 0 5/5 8.9s"
+  ],
+  "accepted": [
+    "ESS-00",
+    "ESS-01V",
+    "ESS-01"
+  ],
+  "countAtReviewedDesign": {
+    "programFeatureOnly": 3,
+    "defaultHistory": 42,
+    "programOnDefault": 0
+  },
+  "outstanding": [
+    "Investigate baseline Windows counter afterEach timeout during ESS-03V",
+    "Measure proposed resource caps before final adoption",
+    "Investigate transient Windows demo capture UnknownVizError in ESS-03V"
+  ],
+  "effectiveBaseline": {
+    "quality": 0,
+    "e2e": 0,
+    "smokeElectron": 0,
+    "vitestJsonRerun": 0,
+    "packed": 0,
+    "smokeDemo": 0,
+    "playwrightPassed": 5,
+    "caseNames": "node_modules/.baseline/discovery.json"
+  },
+  "verification01V": {
+    "defaultNew": 0,
+    "files": 16,
+    "featureCount": 6,
+    "results": [
+      "typecheck 0",
+      "test 0",
+      "build 0",
+      "verify:packages 0",
+      "smoke:electron 0",
+      "smoke:demo 0",
+      "test:e2e 0"
+    ],
+    "skipped": 0,
+    "preliminary": "193 passed before minimized test, smoke:demo exit 1 UnknownVizError, five E2E passed",
+    "logs": "node_modules/.baseline/01v-final-*",
+    "failed": 0,
+    "strictTsc": 0,
+    "passed": 194
+  },
+  "pilotEvidence": {
+    "after": {
+      "before": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "after": {
+        "deliveries": 3,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "secondBefore": {
+        "deliveries": 1,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "secondAfter": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "closed": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 1,
+        "sync": 3,
+        "detached": 1
+      },
+      "revision": 4
+    },
+    "redBase": "7ac4ff1e33e742639866a71bd4d0c02fdb20649a",
+    "e2ePassed": 5,
+    "files": 17,
+    "passed": 207,
+    "skipped": 0,
+    "featureCount": 8,
+    "redSmoke": "pnpm smoke:electron exit 1",
+    "defaultNew": 0,
+    "results": [
+      "typecheck 0",
+      "test 0",
+      "build 0",
+      "verify:packages 0",
+      "smoke:electron 0",
+      "smoke:demo 0",
+      "test:e2e 0"
+    ],
+    "redTests": "node node_modules/vitest/vitest.mjs run tests/store-routing.test.ts exit 1, 4 failed and 8 passed",
+    "before": {
+      "before": {
+        "deliveries": 2,
+        "resync": 0,
+        "state": 2,
+        "sync": 3,
+        "detached": 0
+      },
+      "after": {
+        "deliveries": 3,
+        "resync": 1,
+        "state": 2,
+        "sync": 4,
+        "detached": 0
+      },
+      "secondBefore": {
+        "deliveries": 1,
+        "resync": 0,
+        "state": 1,
+        "sync": 2,
+        "detached": 0
+      },
+      "secondAfter": {
+        "deliveries": 2,
+        "resync": 1,
+        "state": 1,
+        "sync": 3,
+        "detached": 0
+      },
+      "closed": {
+        "deliveries": 2,
+        "resync": 1,
+        "state": 1,
+        "sync": 4,
+        "detached": 1
+      },
+      "revision": 4
+    },
+    "failed": 0
+  },
+  "initialization": {
+    "review": "pilot_review requested reentrant teardown and throwing unsubscribe fixes, then approved code. Orchestrator reran tests.",
+    "prior": "23d911bf979719aba08647b29ee8c6aacc7a27f1",
+    "featureCount": 10,
+    "usageAtSubpass": "Goal tool reported 367305 tokens and 2179 seconds before checkpoint. Includes earlier work.",
+    "logs": "node_modules/.baseline/02-*.log",
+    "green": "node node_modules/vitest/vitest.mjs run packages/renderer/test tests/prefix.test.ts tests/store-routing.test.ts exit 0, 93 cases across 7 files, no skips. node node_modules/typescript/bin/tsc -p packages/renderer/tsconfig.json exit 0",
+    "testedSource": "8c19c468a199553c452d7817100144c2820ee970",
+    "defaultNew": 0,
+    "red": "4/4 failed, then 2/6 initial resync and physical cap failed, then 2/8 cleanup cases failed"
+  }
+}

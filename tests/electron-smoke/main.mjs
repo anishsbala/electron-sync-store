@@ -10,6 +10,7 @@ const fixtureDirectory = path.dirname(fileURLToPath(import.meta.url));
 async function runSmokeTest() {
   const sync = createElectronSyncMain();
   const store = sync.createStore("app", { counter: 0 });
+  const other = sync.createStore("other", { counter: 0 });
   const installation = sync.installElectron();
   const createWindow = () =>
     new BrowserWindow({
@@ -95,6 +96,28 @@ async function runSmokeTest() {
         "window.waitForElectronSyncStoreCommit()",
       ),
     ]);
+
+    const evidence = await firstWindow.webContents.executeJavaScript(
+      "window.checkStoreIsolation()",
+    );
+    console.log("Shared renderer routing", JSON.stringify(evidence));
+    for (const [before, after] of [
+      [evidence.before, evidence.after],
+      [evidence.secondBefore, evidence.secondAfter],
+    ]) {
+      if (after.deliveries !== before.deliveries + 1 ||
+          after.resync !== before.resync || after.sync !== before.sync ||
+          after.state !== before.state) {
+        throw Error("Foreign commit affected an unrelated replica");
+      }
+    }
+    if (evidence.closed.detached !== 1 ||
+        evidence.closed.deliveries !== evidence.secondAfter.deliveries ||
+        evidence.revision !== 4 || store.getRevision() !== 4 ||
+        store.getState().counter !== 4 || other.getRevision() !== 1 ||
+        other.getState().counter !== 41) {
+      throw Error("Independent store lifecycle or canonical state failed");
+    }
 
     console.log(
       `Electron smoke passed: optimistic renderer mutation flushed and converged across two renderers; main Commit reached revision ${mainUpdates[0].sync.revision}`,

@@ -1,3 +1,4 @@
+import { boundedCall } from "./deadline.js";
 import {
   PROTOCOL_VERSION,
   applyShallowPatch,
@@ -68,6 +69,8 @@ export interface CreateRendererStoreOptions<State extends object> {
   id: string;
   transport?: RendererTransport<State>;
   signal?: AbortSignal;
+  connectTimeoutMs?: number;
+  onDiagnostic?: (error: Error) => void;
   maxMutationAttempts?: number;
   maxResyncAttempts?: number;
   maxPendingMutations?: number;
@@ -137,6 +140,10 @@ export async function createRendererStore<State extends object>(
     throw new TypeError("Renderer store id must be a non-empty string");
   }
 
+  const connectTimeout = readLimit(options.connectTimeoutMs, 10_000, "connectTimeoutMs");
+  if (connectTimeout > 2_147_483_647) throw new RangeError("connectTimeoutMs exceeds timer range");
+  const lifetime = new AbortController();
+  const connectDeadline = performance.now() + connectTimeout;
   const maxMutationAttempts = readLimit(
     options.maxMutationAttempts,
     DEFAULT_MAX_MUTATION_ATTEMPTS,
@@ -760,7 +767,12 @@ export async function createRendererStore<State extends object>(
       return;
     }
     try {
-      const commit = validateCommit(message);
+      // Broadcasts share a channel. Only a fully validated foreign event is harmless.
+      assertCommit<State>(message);
+      if (message.storeId !== options.id) {
+        return;
+      }
+      const commit = message;
       if (initializing || syncState.status === "resyncing") {
         bufferCommit(commit);
       } else {
@@ -825,7 +837,8 @@ export async function createRendererStore<State extends object>(
       }
 
       updateSyncState({ status: "resyncing", error: null });
-      const result = await transport.resync(createResyncRequest());
+      const result = await boundedCall(transport, options.id, "initial resync", connectDeadline,
+        lifetime.signal, () => transport.resync(createResyncRequest()));
       if (destroyed) {
         throw createAbortError();
       }
@@ -940,12 +953,21 @@ export async function createRendererStore<State extends object>(
       return;
     }
     destroyed = true;
+    lifetime.abort(initializing ? createAbortError() : createDestroyedError(options.id));
     initializing = false;
     bufferedCommits.length = 0;
     pendingMutations.length = 0;
     recoveryPromise = null;
     options.signal?.removeEventListener("abort", destroy);
-    transport.disconnect();
+    try {
+      transport.disconnect(clientId);
+    } catch (error) {
+      try {
+        options.onDiagnostic?.(toError(error, "Transport disconnect failed"));
+      } catch {
+        // Teardown must still release waiters even if reporting fails.
+      }
+    }
     updateSyncState({
       pendingMutations: 0,
       status: "destroyed",
@@ -979,7 +1001,8 @@ export async function createRendererStore<State extends object>(
   };
 
   try {
-    const snapshot = await transport.connect(connectRequest, receiveCommit);
+    const snapshot = await boundedCall(transport, options.id, "connect", connectDeadline,
+      lifetime.signal, () => transport.connect(connectRequest, receiveCommit));
     if (destroyed) {
       throw createAbortError();
     }
@@ -994,12 +1017,8 @@ export async function createRendererStore<State extends object>(
     settleFlushWaiters();
     return store;
   } catch (error) {
-    if (!destroyed) {
-      initializing = false;
-      bufferedCommits.length = 0;
-      transport.disconnect();
-      transitionToError(error);
-    }
+    // Retire before calling external code. A disconnect can reenter receiveCommit.
+    destroy();
     throw error;
   }
 }

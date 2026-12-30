@@ -13,13 +13,73 @@
       }
     </script>
     <script type="module">
-      import { createRendererStore } from "../../packages/renderer/dist/index.js";
+      import { createRendererStore, createPreloadRendererTransport } from "../../packages/renderer/dist/index.js";
+
+      const metrics = new Map();
+      function instrument(id) {
+        const raw = window.electronSyncStore;
+        const counts = { deliveries: 0, resync: 0, state: 0, sync: 0, detached: 0 };
+        metrics.set(id, counts);
+        const transport = createPreloadRendererTransport({
+          connect: request => raw.connect(request),
+          submitMutation: request => raw.submitMutation(request),
+          requestResync(request) {
+            counts.resync++;
+            return raw.requestResync(request);
+          },
+          onCommit(listener) {
+            const unsubscribe = raw.onCommit(message => {
+              counts.deliveries++;
+              listener(message);
+            });
+            return () => { counts.detached++; unsubscribe(); };
+          },
+        });
+        return createRendererStore({ id, transport }).then(replica => {
+          replica.subscribe(() => counts.state++);
+          replica.subscribeSync(() => counts.sync++);
+          return replica;
+        });
+      }
+
+      window.checkStoreIsolation = async () => {
+        const second = await instrument("other");
+        const barriers = new Map();
+        const stop = window.electronSyncStore.onCommit(message => {
+          barriers.get(message.storeId)?.();
+        });
+        async function write(id, replica, counter) {
+          const received = new Promise(resolve => barriers.set(id, resolve));
+          replica.setState({ counter });
+          await Promise.all([received, replica.flush()]);
+          barriers.delete(id);
+          if (replica.getState().counter !== counter || replica.getSyncState().pendingMutations) {
+            throw Error("Local write did not settle");
+          }
+        }
+        const inspect = id => ({ ...metrics.get(id) });
+        try {
+          const before = inspect("app");
+          await write("other", second, 41);
+          const after = inspect("app");
+          const secondBefore = inspect("other");
+          await write("app", store, 3);
+          const secondAfter = inspect("other");
+          second.destroy();
+          await write("app", store, 4);
+          return { before, after, secondBefore, secondAfter, closed: inspect("other"),
+            revision: store.getSyncState().revision };
+        } finally {
+          stop();
+          second.destroy();
+        }
+      };
 
       let store;
       let synchronizationPromise;
 
       window.startElectronSyncStoreSmoke = async () => {
-        store = await createRendererStore({ id: "app" });
+        store = await instrument("app");
         return {
           state: store.getState(),
           sync: store.getSyncState(),
