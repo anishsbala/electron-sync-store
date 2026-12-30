@@ -1,6 +1,6 @@
 {
-  "gate": "ESS-00",
-  "state": "in progress",
+  "gate": "ESS-01V",
+  "state": "verification design pending",
   "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
   "testedHead": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
   "branch": "feat/ess-reliability-program",
@@ -8,11 +8,11 @@
   "writer": "orchestrator",
   "review": {
     "protocol": "preliminary design advice received",
-    "independentAcceptance": "pending"
+    "independentAcceptance": "ESS-00 approved by adr_review after two passes. Source and local evidence review only. No reviewer rerun or remote inspection."
   },
   "pilot": "https://github.com/anishsbala/electron-sync-store/issues/1",
   "priorCI": "https://github.com/anishsbala/electron-sync-store/actions/runs/33560700818",
-  "programIssue": null,
+  "programIssue": "https://github.com/anishsbala/electron-sync-store/issues/2",
   "pr": null,
   "ci": null,
   "environment": {
@@ -45,12 +45,22 @@
       "sha": "fa716c40baef27496263bdb33b6f5f7ffd711bf1",
       "location": "feature",
       "category": "ESS-00 evidence"
+    },
+    {
+      "sha": "381ef0f9c589bdabefc5334726be32206f01d027",
+      "category": "ESS-00 verification",
+      "location": "feature"
+    },
+    {
+      "sha": "76fe768e2aa2aeb54e7dec27e6ddd90c76b0dada",
+      "category": "ESS-00 specification",
+      "location": "feature"
     }
   ],
   "model": null,
   "traces": null,
   "benchmarks": null,
-  "resume": "Complete source inventory and ADR, review independently. Reconcile refs and count all feature commits from git log.",
+  "resume": "Recheck GitHub, CI and ledger. ESS-01V depends on accepted ESS-00. Start independent bounded oracle and deterministic transport before any production edit.",
   "retries": [
     "consumer ignore_workspace env interrupted 1",
     "nested temp workspace verify:packages 1 registry 404",
@@ -58,5 +68,27 @@
     "pnpm verify:packages 0 consumer install only --ignore-workspace, verified.log",
     "pnpm test:e2e --output=node_modules/.baseline/pw 1 counter afterEach timeout 4/5",
     "pnpm test:e2e --output=node_modules/.baseline/recheck 0 5/5 8.9s"
-  ]
+  ],
+  "accepted": [
+    "ESS-00"
+  ],
+  "countAtReviewedDesign": {
+    "programFeatureOnly": 3,
+    "defaultHistory": 42,
+    "programOnDefault": 0
+  },
+  "outstanding": [
+    "Investigate baseline Windows counter afterEach timeout during ESS-03V",
+    "Measure proposed resource caps before final adoption"
+  ],
+  "effectiveBaseline": {
+    "quality": 0,
+    "e2e": 0,
+    "smokeElectron": 0,
+    "vitestJsonRerun": 0,
+    "packed": 0,
+    "smokeDemo": 0,
+    "playwrightPassed": 5,
+    "caseNames": "node_modules/.baseline/discovery.json"
+  }
 }

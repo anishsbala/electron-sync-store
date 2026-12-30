@@ -1,6 +1,6 @@
 # ESS reliability program
 
-ESS-00 is open. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. Design review remains pending.
+ESS-00 is accepted. ESS-01V is next. The approved sequence is ESS-00 → ESS-01V → ESS-01 → ESS-02 → ESS-03 → ESS-03V → ESS-04 → ESS-05 → ESS-06. Each gate needs independent review. No implementation has been accepted. The orchestrator owns integration. A read-only protocol specialist supplied preliminary advice on atomic receipts, retained head capacity and periodic reconciliation. See [the reviewed design](protocol-v2.md) and [v1 evidence map](baseline.md).
 
 ## Pilot reconciliation
 
@@ -19,3 +19,9 @@ Resume from ledger.json and reconcile Git refs, working tree, remote tracking an
 ## Completed baseline retries
 
 Playwright ran five scenarios. Counter replication timed out in afterEach during the first completed run. All five passed in 8.9 seconds on rerun with unchanged timeouts and a fresh output path. This leaves a teardown flake to investigate. A nested pnpm workspace led to a registry 404 for core. Passing --ignore-workspace only to the fixture install restored tarball resolution. An intermediate shim incorrectly forwarded the option to exec and failed before compilation. The corrected verification built all packages and passed the consumer TypeScript and runtime import checks. No tracked scripts changed. The raw logs recheck.log and verified.log are local under node_modules/.baseline. Use the local standalone directory first on PATH for the Windows package script and tools for pnpm 10.15.1. Keep TEMP and TMP in the fixture directory there.
+
+## Design review and gate decision
+
+[Program issue 2](https://github.com/anishsbala/electron-sync-store/issues/2) tracks the sequence above. The independent reviewer requested corrections for receipt and buffer ordering, unbounded self-triggering listeners, noncomposable envelope limits and nested reference identity. The second review accepted all four corrections and the baseline map at the contents of 76fe768. The reviewer inspected local evidence. The orchestrator separately reran Vitest with JSON output, confirming all 186 named cases. The earlier teardown timeout remains open for ESS-03V. No v2 behavior is implemented by this decision.
+
+The ledger lists prior commits through the recorded review point. For the live count including the checkpoint itself use git log master..HEAD and git rev-list --count master..HEAD. Reconcile those SHAs at the following checkpoint.
