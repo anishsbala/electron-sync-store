@@ -1,6 +1,6 @@
 {
   "gate": "ESS-02",
-  "state": "lifecycle regressions pending",
+  "state": "initialization subpass reviewed, overall ESS-02 open",
   "base": "c5c187c2c105e35367d1720419f1f5f9c8e6577d",
   "testedHead": "a837aa48e6cb64694c621743107c7649e4dfb49a",
   "branch": "feat/ess-reliability-program",
@@ -25,10 +25,10 @@
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747763316"
     },
     {
-      "conclusion": "",
+      "conclusion": "success",
       "event": "push",
       "headSha": "a837aa48e6cb64694c621743107c7649e4dfb49a",
-      "status": "in_progress",
+      "status": "completed",
       "url": "https://github.com/anishsbala/electron-sync-store/actions/runs/52747751276"
     },
     {
@@ -125,6 +125,16 @@
       "location": "feature",
       "category": "ESS-01 v1 routing and regression",
       "sha": "a837aa48e6cb64694c621743107c7649e4dfb49a"
+    },
+    {
+      "category": "ESS-01 evidence",
+      "location": "feature",
+      "sha": "23d911bf979719aba08647b29ee8c6aacc7a27f1"
+    },
+    {
+      "category": "ESS-02 initialization lifetime",
+      "location": "feature",
+      "sha": "8c19c468a199553c452d7817100144c2820ee970"
     }
   ],
   "model": [
@@ -284,7 +294,7 @@
     "negative": "in-memory gap guard disabled twice, both exit 1 at seed 2 event 3 echo. Four-event reduction exit 1. Restored full replay exit 0."
   },
   "benchmarks": null,
-  "resume": "Start with abort and late connect ownership regressions. Preserve a837aa4 as v1 evidence and keep #1 open. See ADR for v2 boundary.",
+  "resume": "Reconcile remote/CI and inspect 8c19c46. Continue ESS-02 with flush deadlines and caller capacity, mutation/resync attempt limits and backoff, generation ownership, terminal cleanup, v2 grant/disconnect and full review. Keep ESS-03 replay obligations open.",
   "retries": [
     "consumer ignore_workspace env interrupted 1",
     "nested temp workspace verify:packages 1 registry 404",
@@ -434,5 +444,16 @@
       "revision": 4
     },
     "failed": 0
+  },
+  "initialization": {
+    "review": "pilot_review requested reentrant teardown and throwing unsubscribe fixes, then approved code. Orchestrator reran tests.",
+    "prior": "23d911bf979719aba08647b29ee8c6aacc7a27f1",
+    "featureCount": 10,
+    "usageAtSubpass": "Goal tool reported 367305 tokens and 2179 seconds before checkpoint. Includes earlier work.",
+    "logs": "node_modules/.baseline/02-*.log",
+    "green": "node node_modules/vitest/vitest.mjs run packages/renderer/test tests/prefix.test.ts tests/store-routing.test.ts exit 0, 93 cases across 7 files, no skips. node node_modules/typescript/bin/tsc -p packages/renderer/tsconfig.json exit 0",
+    "testedSource": "8c19c468a199553c452d7817100144c2820ee970",
+    "defaultNew": 0,
+    "red": "4/4 failed, then 2/6 initial resync and physical cap failed, then 2/8 cleanup cases failed"
   }
 }

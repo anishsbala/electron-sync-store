@@ -35,3 +35,9 @@ At 7ac4ff1 all seven local checks passed including 194 Vitest cases and five E2E
 No separate pilot surfaced at the pre-implementation recheck. The only remote branches were master and this program. Issue 1 remains open. At production base 7ac4ff1 the new routing suite failed four cases out of twelve. The Electron smoke observed one unnecessary resync and one extra sync notification in each direction. At a837aa4 both counters stayed unchanged despite one observed delivery per foreign commit. The survivor reached revision four after its peer disconnected. The existing fixture uses context isolation and disables Node integration but retains its pre-existing unsandboxed preload. Sandboxed coverage remains an ESS-03V obligation.
 
 The independent pilot review approved the source, tests and before/after evidence. All seven local checks passed on the committed contents, including 207 Vitest cases and five E2E cases. The hosted PR run also passed. The ledger records duplicate push workflows separately. No bridge or protocol version changed.
+
+## ESS-02 in progress
+
+Initialization subpass 8c19c46 adds connectTimeoutMs (10,000 ms default including initial resync), local cancellation, generation ownership and a cap of eight unresolved initialization calls per bridge and store. Custom transports share accounting only when the same transport object is reused. A timeout detaches local completion. It cannot cancel a remote operation. These are provisional values. No latency calibration or v2 grant is claimed yet.
+
+Eight adversarial tests reproduced stalls, stale subscription cleanup, unbounded bridge replacement and reentrant or throwing teardown. Independent review required the teardown corrections. The renderer typecheck and 93 targeted tests passed after the corrections. Mutation, resync, flush, session authority and full phase verification remain open.
